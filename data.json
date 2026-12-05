@@ -1,0 +1,107 @@
+[
+  {
+    "id": "INV-101",
+    "nama": "PC Rakitan Core i5 Gen 12",
+    "kategori": "Komputer",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-102",
+    "nama": "PC Praktikum Core i3 Gen 10",
+    "kategori": "Komputer",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-103",
+    "nama": "PC Client Thin Client Lab B",
+    "kategori": "Komputer",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-104",
+    "nama": "PC Server Debian Rackmount",
+    "kategori": "Komputer",
+    "jumlah": 1,
+    "kondisi": "Rusak"
+  },
+  {
+    "id": "INV-105",
+    "nama": "MikroTik RouterBOARD RB750Gr3",
+    "kategori": "Router",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-106",
+    "nama": "MikroTik RB951Ui-2HnD",
+    "kategori": "Router",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-107",
+    "nama": "Cisco Router 1941 Integrated",
+    "kategori": "Router",
+    "jumlah": 1,
+    "kondisi": "Rusak"
+  },
+  {
+    "id": "INV-108",
+    "nama": "Cisco Catalyst 2960 24-Port",
+    "kategori": "Switch",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-109",
+    "nama": "TP-Link TL-SG1024D 24-Port Gigabit",
+    "kategori": "Switch",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-110",
+    "nama": "D-Link DGS-1210-16 Managed Switch",
+    "kategori": "Switch",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-111",
+    "nama": "MikroTik CRS326-24G-2S+RM",
+    "kategori": "Switch",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-112",
+    "nama": "Switch Unmanaged 8-Port Lab A",
+    "kategori": "Switch",
+    "jumlah": 1,
+    "kondisi": "Rusak"
+  },
+  {
+    "id": "INV-113",
+    "nama": "Ubiquiti UniFi AC Lite",
+    "kategori": "Access Point",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  },
+  {
+    "id": "INV-114",
+    "nama": "TP-Link EAP225 Omada",
+    "kategori": "Access Point",
+    "jumlah": 1,
+    "kondisi": "Rusak"
+  },
+  {
+    "id": "INV-115",
+    "nama": "Ruijie Reyee RG-RAP2200(F)",
+    "kategori": "Access Point",
+    "jumlah": 1,
+    "kondisi": "Baik"
+  }
+]

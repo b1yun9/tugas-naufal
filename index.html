@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventaris Lab TKJ - Kelas XII</title>
+  <link rel="icon" type="image/png" href="images/logo-naufal.png">
+  <link rel="apple-touch-icon" href="images/logo-naufal.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css?v=14">
+</head>
+<body class="is-loading">
+  <!-- Page Loading Overlay -->
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-logo-ring">
+        <div class="loader-spinner"></div>
+        <img src="images/logo-naufal.png" alt="" class="loader-logo">
+      </div>
+      <div class="loader-title">Sistem Inventaris Lab TKJ</div>
+      <div class="loader-subtitle" id="loader-subtitle">Memuat data perangkat...</div>
+      <div class="loader-bar">
+        <div class="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="images/logo-naufal.png" alt="Logo Sistem Inventaris Lab TKJ">
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Sistem Inventaris Lab TKJ</h1>
+            <span class="sys-status" title="Status Sistem &amp; Waktu Lokal">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>SYS ONLINE</span>
+              <span class="status-sep">&middot;</span>
+              <i class="bi bi-clock" aria-hidden="true"></i>
+              <span id="live-clock" class="live-clock">--:--:-- WIB</span>
+            </span>
+          </div>
+          <p class="brand-subtitle">
+            <i class="bi bi-person-badge" aria-hidden="true"></i>
+            <span>Muhammad NaufalDzakwan &middot; 21/12TKJ2 &middot; Manajemen Aset Jaringan &amp; Perangkat Keras</span>
+          </p>
+        </div>
+      </div>
+
+      <button type="button" id="btn-mobile-menu" class="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="topbar-actions">
+        <i class="bi bi-list" id="mobile-menu-icon" aria-hidden="true"></i>
+      </button>
+
+      <div class="topbar-actions" id="topbar-actions">
+        <button type="button" id="btn-export-json" class="btn btn-topbar-slate" title="Unduh data inventaris dalam format JSON">
+          <i class="bi bi-filetype-json" aria-hidden="true"></i>
+          <span>Export JSON</span>
+        </button>
+        <button type="button" id="btn-reset-json" class="btn btn-topbar-danger" title="Kembalikan data ke kondisi awal">
+          <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+          <span>Reset Data</span>
+        </button>
+        <button type="button" id="btn-focus-add" class="btn btn-topbar-primary" title="Tambah perangkat baru">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          <span>Tambah Alat</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. Dashboard Statistik -->
+    <section class="dashboard" aria-label="Ringkasan Statistik Inventaris">
+      <div class="stat-card stat-total">
+        <div class="stat-info">
+          <div class="stat-label-row">
+            <span class="stat-icon icon-blue" aria-hidden="true">
+              <i class="bi bi-boxes"></i>
+            </span>
+            <span class="stat-label">Total Unit Perangkat</span>
+          </div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-meta" id="stat-jenis">0 jenis perangkat terdaftar</div>
+        </div>
+        <div class="stat-ring" aria-hidden="true">
+          <svg class="ring-svg" viewBox="0 0 76 76">
+            <circle class="ring-track" cx="38" cy="38" r="30"></circle>
+            <circle class="ring-segment seg-green" id="ring-total-baik" cx="38" cy="38" r="30"></circle>
+            <circle class="ring-segment seg-red" id="ring-total-rusak" cx="38" cy="38" r="30"></circle>
+          </svg>
+          <span class="ring-center-text" id="ring-total-text">0%</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-baik">
+        <div class="stat-info">
+          <div class="stat-label-row">
+            <span class="stat-icon icon-green" aria-hidden="true">
+              <i class="bi bi-check-circle"></i>
+            </span>
+            <span class="stat-label">Kondisi Baik</span>
+          </div>
+          <div class="stat-value" id="stat-baik">0</div>
+          <div class="stat-meta" id="persen-baik">0% dari total unit</div>
+        </div>
+        <div class="stat-ring" aria-hidden="true">
+          <svg class="ring-svg" viewBox="0 0 76 76">
+            <circle class="ring-track" cx="38" cy="38" r="30"></circle>
+            <circle class="ring-segment seg-green" id="ring-baik" cx="38" cy="38" r="30"></circle>
+          </svg>
+          <span class="ring-center-text text-green" id="ring-baik-text">0%</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-rusak">
+        <div class="stat-info">
+          <div class="stat-label-row">
+            <span class="stat-icon icon-red" aria-hidden="true">
+              <i class="bi bi-exclamation-triangle"></i>
+            </span>
+            <span class="stat-label">Kondisi Rusak</span>
+          </div>
+          <div class="stat-value" id="stat-rusak">0</div>
+          <div class="stat-meta" id="persen-rusak">0% dari total unit</div>
+        </div>
+        <div class="stat-ring" aria-hidden="true">
+          <svg class="ring-svg" viewBox="0 0 76 76">
+            <circle class="ring-track" cx="38" cy="38" r="30"></circle>
+            <circle class="ring-segment seg-red" id="ring-rusak" cx="38" cy="38" r="30"></circle>
+          </svg>
+          <span class="ring-center-text text-red" id="ring-rusak-text">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Bar Pencarian & Filter Full-Width -->
+    <section class="panel filter-panel" aria-label="Pencarian dan Filter Perangkat">
+      <div class="filter-bar">
+        <div class="search-wrapper">
+          <i class="bi bi-search search-icon" aria-hidden="true"></i>
+          <input type="text" id="search-input" placeholder="Cari nama perangkat, kode, atau kategori..." aria-label="Cari nama perangkat, kode, atau kategori">
+        </div>
+        <div class="filter-selects">
+          <select id="filter-kategori" aria-label="Filter berdasarkan kategori">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Komputer">Komputer</option>
+            <option value="Router">Router</option>
+            <option value="Switch">Switch</option>
+            <option value="Access Point">Access Point</option>
+          </select>
+          <select id="filter-kondisi" aria-label="Filter berdasarkan kondisi">
+            <option value="Semua">Semua Kondisi</option>
+            <option value="Baik">Baik</option>
+            <option value="Rusak">Rusak</option>
+          </select>
+        </div>
+        <span class="result-count" id="result-count">0 perangkat</span>
+      </div>
+    </section>
+
+    <div class="grid-layout">
+      <!-- 2. Form Tambah & Edit Data -->
+      <aside class="panel form-section" id="form-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <i class="bi bi-plus-circle" id="form-title-icon" aria-hidden="true"></i>
+            <h2 id="form-title">Tambah Perangkat Baru</h2>
+          </div>
+          <span class="edit-badge hidden" id="edit-mode-badge">Mode Edit</span>
+        </div>
+
+        <form id="device-form" autocomplete="off">
+          <input type="hidden" id="device-id">
+
+          <div class="form-group">
+            <label for="nama">Nama Perangkat</label>
+            <div class="input-with-icon">
+              <i class="bi bi-cpu input-icon" aria-hidden="true"></i>
+              <input type="text" id="nama" placeholder="Contoh: MikroTik RB951Ui" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="kategori">Kategori</label>
+            <div class="input-with-icon">
+              <i class="bi bi-tag input-icon" aria-hidden="true"></i>
+              <select id="kategori" required>
+                <option value="">Pilih kategori perangkat</option>
+                <option value="Komputer">Komputer</option>
+                <option value="Router">Router</option>
+                <option value="Switch">Switch</option>
+                <option value="Access Point">Access Point</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="jumlah">Jumlah Unit</label>
+              <div class="input-with-icon">
+                <i class="bi bi-hash input-icon" aria-hidden="true"></i>
+                <input type="number" id="jumlah" min="1" value="1" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="kondisi">Kondisi</label>
+              <div class="input-with-icon">
+                <i class="bi bi-shield-check input-icon" aria-hidden="true"></i>
+                <select id="kondisi" required>
+                  <option value="Baik">Baik</option>
+                  <option value="Rusak">Rusak</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-submit">
+              <i class="bi bi-check-lg"></i>
+              <span>Simpan Data</span>
+            </button>
+            <button type="button" class="btn btn-secondary hidden" id="btn-cancel">
+              <i class="bi bi-x-lg"></i>
+              <span>Batal Edit</span>
+            </button>
+          </div>
+        </form>
+      </aside>
+
+      <!-- 3. Tabel Daftar Perangkat -->
+      <section class="panel table-section">
+        <div class="table-header">
+          <div class="panel-title">
+            <i class="bi bi-list-ul" aria-hidden="true"></i>
+            <h2>Daftar Perangkat Lab</h2>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th><i class="bi bi-upc-scan th-icon" aria-hidden="true"></i> Kode</th>
+                <th><i class="bi bi-pc-display-horizontal th-icon" aria-hidden="true"></i> Nama Perangkat</th>
+                <th><i class="bi bi-tags th-icon" aria-hidden="true"></i> Kategori</th>
+                <th><i class="bi bi-123 th-icon" aria-hidden="true"></i> Jumlah</th>
+                <th><i class="bi bi-shield-check th-icon" aria-hidden="true"></i> Kondisi</th>
+                <th class="th-actions"><i class="bi bi-sliders th-icon" aria-hidden="true"></i> Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="device-list">
+              <!-- Data akan di-render oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="empty-message" class="empty-state hidden">
+          <i class="bi bi-inbox" aria-hidden="true"></i>
+          <p id="empty-text">Tidak ada data perangkat yang sesuai.</p>
+        </div>
+
+        <div id="pagination-bar" class="pagination-bar hidden" aria-label="Navigasi halaman tabel">
+          <span class="pagination-info" id="pagination-info">Halaman 1 dari 1</span>
+          <div class="pagination-controls" id="pagination-controls"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <i class="bi bi-hdd-network" aria-hidden="true"></i>
+        <span>Sistem Inventaris Laboratorium TKJ</span>
+      </div>
+      <div class="footer-right">
+        <i class="bi bi-person-badge" aria-hidden="true"></i>
+        <span>Dikembangkan oleh <strong>Muhammad NaufalDzakwan</strong> &middot; 21/12TKJ2</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Konfirmasi -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-icon" id="modal-icon-wrapper">
+        <i class="bi bi-exclamation-triangle" id="modal-icon" aria-hidden="true"></i>
+      </div>
+      <h3 id="modal-title">Konfirmasi Tindakan</h3>
+      <p id="modal-message">Apakah Anda yakin ingin melanjutkan?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modal-cancel">Batal</button>
+        <button type="button" class="btn btn-danger" id="modal-confirm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js?v=17"></script>
+</body>
+</html>
